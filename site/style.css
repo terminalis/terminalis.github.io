@@ -22,13 +22,13 @@ h1{font-size:clamp(72px,10.4vw,168px);line-height:.95;margin:0}
 .legend{padding:40px var(--pad) 0}
 .row{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(0,3.4fr);gap:6px 24px;border-top:1px solid var(--ink);padding:18px 0 26px}
 .row h2{font-size:44px;line-height:1;margin:0}
-.row .ways{grid-column:2;display:grid;grid-template-columns:11ch minmax(0,1fr);gap:4px 12px;margin:0}
+.row .ways{grid-column:2;display:grid;grid-template-columns:11ch minmax(0,1fr);gap:14px 12px;margin:0}
 .ways dd{margin:0;min-width:0}
 .ways dt{opacity:.66}
 code{font:inherit;overflow-wrap:anywhere}
 .apps{list-style:none;margin:0;padding:0}
 .apps:empty::before{content:"none yet";opacity:.66}
-.apps li{display:grid;grid-template-columns:minmax(0,1fr) 9ch minmax(0,1.6fr);align-items:baseline;gap:2px 24px}
+.apps li{display:grid;grid-template-columns:minmax(0,1fr) 9ch minmax(0,1.6fr);align-items:baseline;gap:2px 24px;padding:3px 0}
 .apps li span{white-space:nowrap}
 button{font:inherit;color:var(--paper);background:var(--ink);border:0;padding:0 8px;margin-left:8px;cursor:pointer}
 footer{padding:44px var(--pad) 56px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13px}
