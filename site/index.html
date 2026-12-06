@@ -3,41 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>terminalis packages</title>
 <meta name="description" content="Signed package repositories for apps by terminalis.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#d8c8ac">
 <link rel="canonical" href="https://terminalis.github.io/">
-<link rel="icon" href="mark.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d8c8ac'/%3E%3Cpath d='M5 3l14 13L5 29' fill='none' stroke='%232a1f14' stroke-width='5'/%3E%3Crect x='23' width='3' height='32' fill='%239e341e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
 </head>
 <body>
-<div class="wall" aria-hidden="true"></div>
-<img class="mark" src="mark.png" width="160" height="160" alt="A line strikes a wall and returns, thinning until it stops.">
 <main>
-  <header>
-    <h1>terminalis</h1>
-    <p>Signed package repositories for apps by terminalis.</p>
-  </header>
-
-  <section class="repo" id="flatpak">
-    <h2>Flatpak</h2>
-    <p class="cmd"><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo</code><br><code>flatpak remote-add --user --if-not-exists terminalis https://terminalis.github.io/packages/flatpak/terminalis.flatpakrepo</code><button type="button" hidden data-copy="flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo &amp;&amp; flatpak remote-add --user --if-not-exists terminalis https://terminalis.github.io/packages/flatpak/terminalis.flatpakrepo">copy</button></p>
-    <p class="key">signing key 0E01 472A 68F3 E4CD 6D4A 88CC F5D5 209C FD7E BAD0</p>
-    <ul class="apps">
-<!-- flatpak apps -->
-    </ul>
+  <section class="hero">
+    <canvas id="mark" role="img" aria-label="A line strikes a wall and returns, thinning until it stops."></canvas>
+    <p class="fig">fig. 1. <em>imago vocis</em></p>
+    <p class="intro">Signed package repositories for apps by terminalis.</p>
+    <div class="title">
+      <h1>terminalis</h1>
+      <p class="gloss"><em>adj.</em> of or belonging to boundaries; final.</p>
+    </div>
   </section>
 
-  <section class="repo" id="fdroid">
-    <h2>F-Droid</h2>
-    <p class="cmd"><code>https://terminalis.github.io/packages/fdroid/repo?fingerprint=E172E436AAECD5F656AFEB2D40F3011C111C114AB1A60507672CEA5ACBDC17D2</code><button type="button" hidden data-copy="https://terminalis.github.io/packages/fdroid/repo?fingerprint=E172E436AAECD5F656AFEB2D40F3011C111C114AB1A60507672CEA5ACBDC17D2">copy</button></p>
-    <ul class="apps">
-<!-- fdroid apps -->
-    </ul>
-    <p class="key">Obtainium: "F-Droid Third Party Repo" source, <code>https://terminalis.github.io/packages/fdroid/repo</code> and the app ID.</p>
+  <section class="legend">
+    <article class="row" id="flatpak">
+      <h2>Flatpak</h2>
+      <dl class="ways">
+        <dt>remote</dt><dd><code>flatpak remote-add --user --if-not-exists terminalis https://terminalis.github.io/packages/flatpak/terminalis.flatpakrepo</code><button type="button" hidden data-copy="flatpak remote-add --user --if-not-exists terminalis https://terminalis.github.io/packages/flatpak/terminalis.flatpakrepo">copy</button></dd>
+        <dt>key</dt><dd>0E01 472A 68F3 E4CD 6D4A 88CC F5D5 209C FD7E BAD0</dd>
+        <dt>apps</dt><dd><ul class="apps"><!-- flatpak apps --></ul></dd>
+      </dl>
+    </article>
+    <article class="row" id="fdroid">
+      <h2>F-Droid</h2>
+      <dl class="ways">
+        <dt>repo</dt><dd><code>https://terminalis.github.io/packages/fdroid/repo?fingerprint=E172E436AAECD5F656AFEB2D40F3011C111C114AB1A60507672CEA5ACBDC17D2</code><button type="button" hidden data-copy="https://terminalis.github.io/packages/fdroid/repo?fingerprint=E172E436AAECD5F656AFEB2D40F3011C111C114AB1A60507672CEA5ACBDC17D2">copy</button></dd>
+        <dt>obtainium</dt><dd>"F-Droid Third Party Repo" source, <code>https://terminalis.github.io/packages/fdroid/repo</code> and the app ID.</dd>
+        <dt>apps</dt><dd><ul class="apps"><!-- fdroid apps --></ul></dd>
+      </dl>
+    </article>
   </section>
 
   <footer>
@@ -45,5 +49,7 @@
     <a href="https://github.com/terminalis">github.com/terminalis</a>
   </footer>
 </main>
+<div class="line" aria-hidden="true"></div>
+<canvas class="moth" id="moth" aria-hidden="true"></canvas>
 </body>
 </html>
