@@ -30,7 +30,7 @@ concurrency:
 
 env:
   # GitHub repos whose latest release attaches one *_x86_64.flatpak bundle.
-  FLATPAK_APPS: terminalis/envarsa terminalis/gittin terminalis/wenpad
+  FLATPAK_APPS: terminalis/envarsa terminalis/wenpad
 
 jobs:
   build:
