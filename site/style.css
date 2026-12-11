@@ -1,25 +1,20 @@
 @font-face{font-family:"DM Mono";src:url(fonts/DMMono-Regular.ttf);font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(fonts/InstrumentSerif-Italic.ttf);font-style:italic;font-display:swap}
 *{box-sizing:border-box}
-:root{--paper:#d8c8ac;--ink:#2a1f14;--red:#9e341e;--beyond:clamp(44px,20vw,300px);--pad:48px;color-scheme:light}
+:root{--paper:#000;--ink:#fff;--beyond:clamp(44px,20vw,300px);--pad:48px;color-scheme:dark}
 html{background:var(--paper);color:var(--ink);font:15px/1.6 "DM Mono",ui-monospace,Consolas,monospace;-webkit-text-size-adjust:100%}
 body{margin:0}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-em,h1,h2{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
 main{margin-right:var(--beyond)}
-.line{position:fixed;top:0;bottom:0;right:var(--beyond);width:6px;background:var(--red)}
-.moth{position:fixed;top:15vh;right:calc(var(--beyond) + 3px - var(--mw,0px) / 2);pointer-events:none}
-.hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
-#mark{position:absolute;inset:0;display:block}
-.intro{position:absolute;left:var(--pad);top:var(--pad);max-width:var(--leadw,380px);margin:0}
-.title{position:absolute;left:var(--pad);bottom:calc(var(--pad) - 8px)}
-h1{font-size:clamp(72px,10.4vw,168px);line-height:.95;margin:0}
-.gloss{margin:10px 0 0}
-.fig{position:absolute;margin:0;font-size:18px;left:var(--figx,60%);top:var(--figy,88%);white-space:nowrap}
-.fig em{font-size:21px}
-.legend{padding:40px var(--pad) 0}
+.line{position:fixed;top:0;bottom:0;right:var(--beyond);width:6px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--paper) 0 50%) 0 0/4px 4px}
+.moth{position:fixed;top:calc(var(--apex,120px) - var(--mh,52px) / 2);right:calc(var(--beyond) + 3px - var(--mw,0px) / 2);pointer-events:none}
+.hero{padding:56px var(--pad) 0}
+h1{font-size:clamp(72px,10.4vw,168px);line-height:.95;margin:0;white-space:nowrap}
+.intro{margin:14px 0 0}
+.legend{padding:36px var(--pad) 0}
 .row{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(0,3.4fr);gap:6px 24px;border-top:1px solid var(--ink);padding:18px 0 26px}
 .row h2{font-size:44px;line-height:1;margin:0}
 .row .ways{grid-column:2;display:grid;grid-template-columns:11ch minmax(0,1fr);gap:14px 12px;margin:0}
@@ -28,18 +23,16 @@ h1{font-size:clamp(72px,10.4vw,168px);line-height:.95;margin:0}
 code{font:inherit;overflow-wrap:anywhere}
 .apps{list-style:none;margin:0;padding:0}
 .apps:empty::before{content:"none yet";opacity:.66}
-.apps li{display:grid;grid-template-columns:minmax(0,1fr) 9ch minmax(0,1.6fr);align-items:baseline;gap:2px 24px;padding:3px 0}
+.apps li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 9ch minmax(0,1.6fr);align-items:baseline;gap:2px 24px;padding:3px 0 3px 22px}
+.apps li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13' fill='%23fff'%3E%3Crect x='0' y='0' width='4' height='1.4'/%3E%3Crect x='2' y='2' width='4' height='1.4'/%3E%3Crect x='4' y='4' width='4' height='1.4'/%3E%3Crect x='6' y='6' width='4' height='1.4'/%3E%3Crect x='4' y='8' width='4' height='1.1'/%3E%3Crect x='2' y='10' width='4' height='0.8'/%3E%3Crect x='0' y='12' width='4' height='0.5'/%3E%3C/svg%3E")}
 .apps li span{white-space:nowrap}
 button{font:inherit;color:var(--paper);background:var(--ink);border:0;padding:0 8px;margin-left:8px;cursor:pointer}
 footer{padding:44px var(--pad) 56px;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13px}
 @media (max-width:1099px){
   :root{--pad:20px;--beyond:40px}
-  .moth{position:absolute;top:32px}
-  .hero{height:auto;min-height:0;overflow:visible}
-  #mark{position:relative}
-  .fig{position:static;margin:10px var(--pad) 0;text-align:right}
-  .title,.intro{position:static;margin:20px var(--pad) 0;max-width:none}
-  h1{font-size:19vw}
+  .moth{position:absolute}
+  .hero{padding-top:40px}
+  h1{font-size:clamp(44px,calc(17.5vw - 8px),120px)}
   .row{grid-template-columns:minmax(0,1fr)}
   .row .ways{grid-column:auto;grid-template-columns:minmax(0,1fr)}
   .ways dd{margin-bottom:10px}
