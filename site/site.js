@@ -1,5 +1,5 @@
 const $ = selector => document.querySelector(selector);
-const INK = '#2a1f14';
+const INK = '#fff';
 
 function fit(canvas, cssW, cssH) {
   const k = window.devicePixelRatio || 1;
@@ -10,43 +10,16 @@ function fit(canvas, cssW, cssH) {
   return { ctx: canvas.getContext('2d'), k, w: canvas.width, h: canvas.height };
 }
 
-function draw() {
+function drawMoth() {
   const narrow = innerWidth < 1100;
   const root = document.documentElement.style;
-  const pageW = document.documentElement.clientWidth;
-  const beyond = Math.round(narrow ? 40 : Math.min(300, Math.max(44, pageW * 0.2)));
-  root.setProperty('--beyond', beyond + 'px');
-  const heroW = pageW - beyond;
-  const heroH = narrow ? Math.round(Math.min(heroW * 1.08, innerHeight * 0.62)) : Math.max(640, innerHeight);
-  const { ctx, k, w: W, h: H } = fit($('#mark'), heroW, heroH);
-  const pitch = Math.round((narrow ? 5 : 9) * k);
-  const ya = Math.round(H * 0.46 / pitch) * pitch;
-  const T = Math.round(Math.min(H, W) * 0.17);
-  const yEnd = ya + Math.round((H - ya) * (narrow ? 0.9 : 0.72));
-  const full = pitch * 0.74;
-  ctx.fillStyle = INK;
-  for (let y = 0; y < ya; y += pitch) {
-    const xr = W - (ya - y);
-    ctx.fillRect(xr - T, y, T, full);
-  }
-  for (let y = ya; y < yEnd; y += pitch) {
-    const t = (y - ya) / (yEnd - ya);
-    const xr = W - (y - ya);
-    ctx.fillRect(xr - T * 0.94, y, T * 0.94, Math.max(k * 0.6, full * Math.pow(1 - t, 1.5)));
-  }
-  drawMoth(narrow);
-  if (!narrow) {
-    root.setProperty('--leadw', Math.max(260, Math.min(420, (W - ya - T) / k - 48 - 32)) + 'px');
-    root.setProperty('--figx', (W - (yEnd - ya)) / k - T / k * 0.3 + 'px');
-    root.setProperty('--figy', yEnd / k + 12 + 'px');
-  }
-}
-
-function drawMoth(narrow) {
+  const title = $('h1');
   const s = narrow ? 0.25 : 0.34;
   const cssW = Math.round(2 * (112 * s + 4));
   const cssH = Math.round(150 * s);
-  document.documentElement.style.setProperty('--mw', cssW + 'px');
+  root.setProperty('--mw', cssW + 'px');
+  root.setProperty('--mh', cssH + 'px');
+  root.setProperty('--apex', title.offsetTop + title.offsetHeight * 0.57 + 'px');
   const { ctx, k, w, h } = fit($('#moth'), cssW, cssH);
   const ox = w / 2;
   const oy = 64 * s * k;
@@ -118,6 +91,6 @@ document.querySelectorAll('button[data-copy]').forEach(button => {
 let resizing;
 addEventListener('resize', () => {
   clearTimeout(resizing);
-  resizing = setTimeout(draw, 120);
+  resizing = setTimeout(drawMoth, 120);
 });
-document.fonts.ready.then(draw);
+document.fonts.ready.then(drawMoth);
