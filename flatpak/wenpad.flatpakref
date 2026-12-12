@@ -1,6 +1,6 @@
 [Flatpak Ref]
 Title=WenPad
-Name=io.github.terminalis.WenPad
+Name=com.wenpad.wenpad
 Branch=master
 Url=https://terminalis.github.io/packages/flatpak
 SuggestRemoteName=terminalis
