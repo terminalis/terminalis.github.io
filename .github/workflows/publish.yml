@@ -6,7 +6,7 @@
 #
 # Both repositories are rebuilt from scratch on every run. The Flatpak repo
 # holds one commit per app: each app's latest *_x86_64.flatpak bundle,
-# imported and signed, plus Envarsa's end-of-life commit. The F-Droid repo holds the latest APK of each app with a
+# imported and signed. The F-Droid repo holds the latest APK of each app with a
 # file in fdroid/metadata/. The page's app list is generated from the same apps.
 # Each app's release workflow starts this workflow; every push to main
 # redeploys it too.
@@ -62,15 +62,6 @@ jobs:
             gh release download --repo "$app" --pattern '*_x86_64.flatpak' --dir "$dir"
             flatpak build-import-bundle --gpg-sign="$fpr" _site/packages/flatpak "$dir"/*_x86_64.flatpak
           done
-          # Envarsa's last bundle, recommitted as end-of-life with a rebase to
-          # Envarso, so flatpak update moves its installs and their data over.
-          dir="$RUNNER_TEMP/envarsa"
-          gh release download v2.1.2 --repo terminalis/envarso --pattern '*_x86_64.flatpak' --dir "$dir"
-          flatpak build-import-bundle --gpg-sign="$fpr" _site/packages/flatpak "$dir"/*_x86_64.flatpak
-          ref=app/io.github.terminalis.Envarsa/x86_64/master
-          flatpak build-commit-from --gpg-sign="$fpr" --force --src-ref="$ref" \
-            --end-of-life-rebase=io.github.terminalis.Envarsa=io.github.terminalis.Envarso \
-            _site/packages/flatpak "$ref"
           flatpak build-update-repo --gpg-sign="$fpr" --title="Terminalis" _site/packages/flatpak
 
       - name: Build the F-Droid repo from each app's newest release
